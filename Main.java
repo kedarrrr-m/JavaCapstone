@@ -1,20 +1,69 @@
+import java.util.*;
 public class Main {
 
     public static void main(String[] args) {
-        Book book = new Book("B", "CPH", "Antii smth");
-        Magazine magazine = new Magazine("M", "Manorama", "My answer in krillion");
-        ReferenceBook reference = new ReferenceBook("R", "OSTEP", "ARPACCI");
+        Admin admin = new Library();
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println(book.getAuthor() + " " + book.getId() + " " + book.getType() + " fine per day: " + book.getFinePerDay());
-        System.out.println(magazine.getTitle() + " " + magazine.getId() + " " + magazine.getType() + " fine per day: " + magazine.getFinePerDay());
-        System.out.println(reference.getAuthor() + " " + reference.getId() + " " + reference.getType() + " borrowable: " + (reference instanceof Borrowable));
+        while (sc.hasNextLine()) {
+            String line = sc.nextLine().trim();
+            if (line.isEmpty()) {
+                continue;
+            }
+            System.out.println(execute(admin, line));
+        }
+        sc.close();
+    }
 
-        Student student = new Student("S", "panish");
-        Staff staff = new Staff("ST", "va");
-        Faculty faculty = new Faculty("F", "siri mohana");
+    private static String execute(Admin admin, String line) {
+        String[] parts = line.split("\\|");
+        switch (parts[0]) {
+            case "ADD_BOOK":
+                admin.addItem(new Book(parts[1], parts[2], parts[3]));
+                return "OK";
 
-        System.out.println(student.getName() + " " + student.getId() + " max items: " + student.getMaxItems() + ", loan period: " + student.getLoanPeriod());
-        System.out.println(staff.getName() + " " + staff.getId() + " max items: " + staff.getMaxItems() + ", loan period: " + staff.getLoanPeriod());
-        System.out.println(faculty.getName() + " " + faculty.getId() + " max items: " + faculty.getMaxItems() + ", loan period: " + faculty.getLoanPeriod());
+            case "ADD_MAGAZINE":
+                admin.addItem(new Magazine(parts[1], parts[2], parts[3]));
+                return "OK";
+
+            case "ADD_REFERENCE":
+                admin.addItem(new ReferenceBook(parts[1], parts[2], parts[3]));
+                return "OK";
+
+            case "ADD_MEMBER":
+                Member member;
+                switch (parts[3]) {
+                    case "STUDENT":
+                        member = new Student(parts[1], parts[2]);
+                        break;
+                    case "STAFF":
+                        member = new Staff(parts[1], parts[2]);
+                        break;
+                    case "FACULTY":
+                        member = new Faculty(parts[1], parts[2]);
+                        break;
+                    default:
+                        return "ERROR unknown member type " + parts[3];
+                }
+                admin.addMember(member);
+                return "OK";
+
+            case "INVENTORY":
+                List<String> lines = new ArrayList<>();
+                for (LibraryItem item : admin.inventory()) {
+                    lines.add(item.getId() + "|" + item.getType() + "|" + admin.statusOf(item));
+                }
+                return formatReport(lines);
+
+            default:
+                return "ERROR unknown command " + parts[0];
+        }
+    }
+
+    private static String formatReport(List<String> lines) {
+        if (lines.isEmpty()) {
+            return "NONE";
+        }
+        return String.join(System.lineSeparator(), lines);
     }
 }
