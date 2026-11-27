@@ -10,7 +10,10 @@ public class Main {
             if (line.isEmpty()) {
                 continue;
             }
-            System.out.println(execute(admin, line));
+            String result = execute(admin, line);
+            if (result != null) {
+                System.out.println(result);
+            }
         }
         sc.close();
     }
@@ -47,6 +50,20 @@ public class Main {
                 }
                 admin.addMember(member);
                 return "OK";
+
+            case "BORROW":
+                int dueDay = admin.borrow(parts[1], parts[2]);
+                if (dueDay == -1) {
+                    return null;
+                }
+                return "OK due on day " + dueDay;
+
+            case "RETURN":
+                int fine = admin.returnItem(parts[1]);
+                if (fine == -1) {
+                    return null;
+                }
+                return "OK fine " + fine;
 
             case "INVENTORY":
                 List<String> lines = new ArrayList<>();

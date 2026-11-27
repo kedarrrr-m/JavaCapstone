@@ -26,4 +26,8 @@ public abstract class Member {
     public int getLoanPeriod() {
         return loanPeriod;
     }
+
+    public int calculateDueDay(int borrowDay) {
+        return borrowDay + loanPeriod;
+    }
 }
