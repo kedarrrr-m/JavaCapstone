@@ -75,6 +75,64 @@ public class Library implements Admin {
     }
 
     @Override
+    public List<LibraryItem> search(String text) {
+        List<LibraryItem> result = new ArrayList<>();
+        for (LibraryItem item : items.values()) {
+            if (item.getTitle().toLowerCase().contains(text.toLowerCase())) {
+                result.add(item);
+            }
+        }
+        Comparator<LibraryItem> byTitle = (a, b) -> {
+            int compared = a.getTitle().compareTo(b.getTitle());
+            if (compared != 0) {
+                return compared;
+            }
+            return a.getId().compareTo(b.getId());
+        };
+        result.sort(byTitle);
+        return result;
+    }
+
+    @Override
+    public List<Loan> loans(String memberId) throws MemberNotFoundException {
+        if (!members.containsKey(memberId)) {
+            throw new MemberNotFoundException(memberId);
+        }
+        List<Loan> result = new ArrayList<>();
+        for (Loan loan : activeLoans.values()) {
+            if (loan.getMember().getId().equals(memberId)) {
+                result.add(loan);
+            }
+        }
+        Comparator<Loan> byDueDay = (a, b) -> {
+            if (a.getDueDay() != b.getDueDay()) {
+                return Integer.compare(a.getDueDay(), b.getDueDay());
+            }
+            return a.getItem().getId().compareTo(b.getItem().getId());
+        };
+        result.sort(byDueDay);
+        return result;
+    }
+
+    @Override
+    public List<Loan> overdue() {
+        List<Loan> result = new ArrayList<>();
+        for (Loan loan : activeLoans.values()) {
+            if (loan.daysLate(today) > 0) {
+                result.add(loan);
+            }
+        }
+        Comparator<Loan> mostDaysLateFirst = (a, b) -> {
+            if (a.daysLate(today) != b.daysLate(today)) {
+                return Integer.compare(b.daysLate(today), a.daysLate(today));
+            }
+            return a.getItem().getId().compareTo(b.getItem().getId());
+        };
+        result.sort(mostDaysLateFirst);
+        return result;
+    }
+
+    @Override
     public List<LibraryItem> inventory() {
         return new ArrayList<>(items.values());
     }

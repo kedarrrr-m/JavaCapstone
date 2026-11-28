@@ -13,6 +13,12 @@ public interface Admin {
 
     int getToday();
 
+    List<LibraryItem> search(String text);
+
+    List<Loan> loans(String memberId) throws LibraryException;
+
+    List<Loan> overdue();
+
     List<LibraryItem> inventory();
 
     String statusOf(LibraryItem item);

@@ -64,6 +64,29 @@ public class Main {
                 int day = admin.advance(Integer.parseInt(parts[1]));
                 return "OK today is day " + day;
 
+            case "SEARCH":
+                List<String> found = new ArrayList<>();
+                for (LibraryItem item : admin.search(parts[1])) {
+                    found.add(item.getId() + "|" + item.getType() + "|" + item.getTitle());
+                }
+                return formatReport(found);
+
+            case "LOANS":
+                List<String> memberLoans = new ArrayList<>();
+                for (Loan loan : admin.loans(parts[1])) {
+                    memberLoans.add(loan.getItem().getId() + "|" + loan.getItem().getTitle() + "|" + loan.getDueDay());
+                }
+                return formatReport(memberLoans);
+
+            case "OVERDUE":
+                List<String> late = new ArrayList<>();
+                int today = admin.getToday();
+                for (Loan loan : admin.overdue()) {
+                    late.add(loan.getItem().getId() + "|" + loan.getMember().getId() + "|"
+                            + loan.daysLate(today) + "|" + loan.calculateFine(today));
+                }
+                return formatReport(late);
+
             case "INVENTORY":
                 List<String> lines = new ArrayList<>();
                 for (LibraryItem item : admin.inventory()) {
