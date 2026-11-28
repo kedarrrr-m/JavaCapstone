@@ -1,0 +1,5 @@
+ADD_BOOK|B1|Introduction to Algorithms|Cormen
+ADD_MEMBER|S1|Ananya Rao|STUDENT
+BORROW|X1|B1
+LOANS|X1
+INVENTORY
