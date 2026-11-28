@@ -6,3 +6,4 @@ Capstone Project for Java Course
 - Commit 7: Step 7 (Main.java)
 - Commit 8: Step 8 (Admin.java and Library.java)
 - Commit 9: Step 9 (BORROW and RETURN)
+- Commit 10: Step 10 (ADVANCE, due days and fines on return)

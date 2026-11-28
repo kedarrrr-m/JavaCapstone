@@ -22,4 +22,15 @@ public class Loan {
     public int getDueDay() {
         return dueDay;
     }
+
+    public int daysLate(int today) {
+        if (today > dueDay) {
+            return today - dueDay;
+        }
+        return 0;
+    }
+
+    public int calculateFine(int today) {
+        return daysLate(today) * finePerDay;
+    }
 }

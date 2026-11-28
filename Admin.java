@@ -9,6 +9,10 @@ public interface Admin {
 
     int returnItem(String itemId);
 
+    int advance(int days);
+
+    int getToday();
+
     List<LibraryItem> inventory();
 
     String statusOf(LibraryItem item);

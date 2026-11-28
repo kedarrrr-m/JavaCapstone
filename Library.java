@@ -64,8 +64,19 @@ public class Library implements Admin {
             System.out.println("ERROR " + itemId + " is not on loan");
             return -1;
         }
-        activeLoans.remove(itemId);
-        return 0;
+        Loan loan = activeLoans.remove(itemId);
+        return loan.calculateFine(today);
+    }
+
+    @Override
+    public int advance(int days) {
+        today = today + days;
+        return today;
+    }
+
+    @Override
+    public int getToday() {
+        return today;
     }
 
     @Override

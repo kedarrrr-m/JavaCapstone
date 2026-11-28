@@ -65,6 +65,10 @@ public class Main {
                 }
                 return "OK fine " + fine;
 
+            case "ADVANCE":
+                int day = admin.advance(Integer.parseInt(parts[1]));
+                return "OK today is day " + day;
+
             case "INVENTORY":
                 List<String> lines = new ArrayList<>();
                 for (LibraryItem item : admin.inventory()) {
