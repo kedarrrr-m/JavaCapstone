@@ -10,15 +10,16 @@ public class Main {
             if (line.isEmpty()) {
                 continue;
             }
-            String result = execute(admin, line);
-            if (result != null) {
-                System.out.println(result);
+            try {
+                System.out.println(execute(admin, line));
+            } catch (LibraryException e) {
+                System.out.println("ERROR " + e.getMessage());
             }
         }
         sc.close();
     }
 
-    private static String execute(Admin admin, String line) {
+    private static String execute(Admin admin, String line) throws LibraryException {
         String[] parts = line.split("\\|");
         switch (parts[0]) {
             case "ADD_BOOK":
@@ -53,16 +54,10 @@ public class Main {
 
             case "BORROW":
                 int dueDay = admin.borrow(parts[1], parts[2]);
-                if (dueDay == -1) {
-                    return null;
-                }
                 return "OK due on day " + dueDay;
 
             case "RETURN":
                 int fine = admin.returnItem(parts[1]);
-                if (fine == -1) {
-                    return null;
-                }
                 return "OK fine " + fine;
 
             case "ADVANCE":

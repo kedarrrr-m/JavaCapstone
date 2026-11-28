@@ -24,28 +24,25 @@ public class Library implements Admin {
     }
 
     @Override
-    public int borrow(String memberId, String itemId) {
+    public int borrow(String memberId, String itemId)
+            throws MemberNotFoundException, ItemNotFoundException,
+                   ItemNotAvailableException, BorrowLimitExceededException {
         Member member = members.get(memberId);
         if (member == null) {
-            System.out.println("ERROR member " + memberId + " not found");
-            return -1;
+            throw new MemberNotFoundException(memberId);
         }
         LibraryItem item = items.get(itemId);
         if (item == null) {
-            System.out.println("ERROR item " + itemId + " not found");
-            return -1;
+            throw new ItemNotFoundException(itemId);
         }
         if (!(item instanceof Borrowable)) {
-            System.out.println("ERROR " + itemId + " cannot be borrowed");
-            return -1;
+            throw new ItemNotAvailableException(itemId + " cannot be borrowed");
         }
         if (activeLoans.containsKey(itemId)) {
-            System.out.println("ERROR " + itemId + " is on loan");
-            return -1;
+            throw new ItemNotAvailableException(itemId + " is on loan");
         }
         if (countLoans(member) >= member.getMaxItems()) {
-            System.out.println("ERROR " + memberId + " has reached the limit of " + member.getMaxItems());
-            return -1;
+            throw new BorrowLimitExceededException(memberId, member.getMaxItems());
         }
 
         int dueDay = member.calculateDueDay(today);
@@ -55,14 +52,12 @@ public class Library implements Admin {
     }
 
     @Override
-    public int returnItem(String itemId) {
+    public int returnItem(String itemId) throws ItemNotFoundException, ItemNotOnLoanException {
         if (!items.containsKey(itemId)) {
-            System.out.println("ERROR item " + itemId + " not found");
-            return -1;
+            throw new ItemNotFoundException(itemId);
         }
         if (!activeLoans.containsKey(itemId)) {
-            System.out.println("ERROR " + itemId + " is not on loan");
-            return -1;
+            throw new ItemNotOnLoanException(itemId);
         }
         Loan loan = activeLoans.remove(itemId);
         return loan.calculateFine(today);
